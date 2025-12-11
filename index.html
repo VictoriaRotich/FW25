@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rotich 2025 Wrapped</title>
+    <style>
+        /* === SPOTIFY-STYLE THEME === */
+        :root {
+            --spotify-black: #121212;
+            --spotify-dark-gray: #181818;
+            --spotify-light-gray: #282828;
+            --spotify-green: #1DB954;
+            --spotify-white: #FFFFFF;
+        }
+        
+        body {
+            background-color: var(--spotify-black);
+            color: var(--spotify-white);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* === HERO SECTION === */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--spotify-green), #1ed760);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* === STATS CARD === */
+        .stat-card {
+            background: var(--spotify-light-gray);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: transform 0.3s;
+            border-left: 5px solid var(--spotify-green);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: #333;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--spotify-green);
+            display: block;
+        }
+        
+        /* === PHOTO GALLERY === */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <div class="hero" data-aos="fade-down">
+        <h1>THE ROTICH FAMILY</h1>
+        <p>Your 2025 Wrapped</p>
+        <p>Presented with ❤️ by Kochi</p>
+    </div>
+    
+    <div class="container">
+        <!-- STATS SECTION -->
+        <section data-aos="fade-up">
+            <h2>📊 Your 2025 Stats</h2>
+            
+            <div class="stat-card">
+                <span class="stat-number" id="pizzaCount">0</span>
+                Pizzas Devoured
+            </div>
+            
+            <div class="stat-card">
+                <span class="stat-number" id="movieCount">0</span>
+                Movie Nights
+            </div>
+            
+            <div class="stat-card">
+                <span class="stat-number">247</span>
+                Mum Jokes Tolerated
+            </div>
+        </section>
+        
+        <!-- PHOTO GALLERY -->
+        <section data-aos="fade-up">
+            <h2>🎞️ Top Moments</h2>
+            <div class="gallery">
+                <!-- Replace with your images -->
+                <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659" alt="Family moment">
+                <img src="https://images.unsplash.com/photo-1529255484355-cb73c33c04bb" alt="Vacation">
+                <img src="https://images.unsplash.com/photo-1579451861283-a2239070aaa9" alt="Holiday">
+                <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55" alt="Pet">
+            </div>
+        </section>
+        
+        <!-- SPOTIFY PLAYLIST -->
+        <section data-aos="fade-up">
+            <h2>🎵 Soundtrack of 2025</h2>
+            <!-- Replace with your playlist embed code -->
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </section>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize animations
+        AOS.init({ duration: 1000 });
+        
+        // Animated counters (Python-like logic!)
+        function animateCounter(elementId, finalValue, duration = 2000) {
+            let element = document.getElementById(elementId);
+            let start = 0;
+            let increment = finalValue / (duration / 16); // ~60fps
+            
+            function updateCounter() {
+                start += increment;
+                if (start < finalValue) {
+                    element.textContent = Math.floor(start);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = finalValue;
+                }
+            }
+            updateCounter();
+        }
+        
+        // Start animations when page loads
+        window.onload = function() {
+            animateCounter('pizzaCount', 42);
+            animateCounter('movieCount', 36);
+        };
+        
+        // SIMPLE PASSWORD PROTECTION (Basic - for family only)
+        // Remove this comment block to enable:
+        /*
+        let entered = prompt("Enter the family password:");
+        const correctPass = "Smith2024!"; // Change this!
+        if (entered !== correctPass) {
+            document.body.innerHTML = "<h1>Nice try, cousin! 😉</h1>";
+        }
+        */
+    </script>
+</body>
+</html>
