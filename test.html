@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kochi's Family Wrapped 2024</title>
+    <style>
+        /* === SPOTIFY-STYLE THEME === */
+        :root {
+            --spotify-black: #121212;
+            --spotify-dark-gray: #181818;
+            --spotify-light-gray: #282828;
+            --spotify-green: #1DB954;
+            --spotify-white: #FFFFFF;
+            --christmas-red: #C41E3A;
+            --christmas-green: #228B22;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--spotify-black);
+            color: var(--spotify-white);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* === LOGIN SCREEN === */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a0f0f, #0d1a0d);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+        }
+        
+        .login-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .family-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--christmas-red);
+            box-shadow: 0 0 40px rgba(196, 30, 58, 0.5);
+            margin-bottom: 30px;
+            animation: gentlePulse 4s infinite;
+        }
+        
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .welcome-text {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #C41E3A, #228B22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+        
+        .byline {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1s;
+        }
+        
+        .password-container {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.5s;
+        }
+        
+        .password-hint {
+            color: #aaa;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .password-input {
+            width: 250px;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #444;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .password-input:focus {
+            border-color: var(--spotify-green);
+            box-shadow: 0 0 15px rgba(29, 185, 84, 0.3);
+        }
+        
+        .password-input.wrong {
+            border-color: #ff4757;
+            animation: shake 0.5s;
+        }
+        
+        .password-input.correct {
+            border-color: var(--spotify-green);
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .emoji-feedback {
+            font-size: 3rem;
+            margin: 20px 0;
+            height: 60px;
+            transition: transform 0.3s;
+        }
+        
+        .emoji-feedback.wrong {
+            animation: sadBounce 1s;
+        }
+        
+        .emoji-feedback.correct {
+            animation: happyBounce 1s;
+        }
+        
+        @keyframes sadBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes happyBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        .success-message {
+            color: var(--spotify-green);
+            font-size: 1.1rem;
+            margin-top: 15px;
+            opacity: 0;
+            text-align: center;
+        }
+        
+        /* === CHRISTMAS LOADER === */
+        .christmas-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--spotify-black);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        
+        .christmas-loader.active {
+            display: flex;
+        }
+        
+        .loader-circle {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255, 255, 255, 0.1);
+            border-top: 8px solid var(--christmas-red);
+            border-bottom: 8px solid var(--christmas-green);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            position: relative;
+        }
+        
+        .loader-circle::after {
+            content: '🎄';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        
+        /* === MAIN CONTENT (SLIDES IN) === */
+        .main-content {
+            position: fixed;
+            top: 0;
+            left: 100%;
+            width: 100%;
+            height: 100%;
+            background: var(--spotify-black);
+            overflow-y: auto;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            padding: 20px;
+        }
+        
+        .main-content.slide-in {
+            transform: translateX(-100%);
+        }
+        
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* === SAMPLE MAIN CONTENT STYLES === */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--christmas-red), var(--christmas-green));
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .stat-card {
+            background: var(--spotify-light-gray);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid var(--spotify-green);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--spotify-green);
+        }
+        
+        @media (max-width: 768px) {
+            .family-photo {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .welcome-text {
+                font-size: 2.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN SCREEN -->
+    <div class="login-screen" id="loginScreen">
+        <!-- REPLACE THIS IMAGE SRC WITH YOUR FAMILY PHOTO -->
+        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+             alt="The Kochi Family" 
+             class="family-photo">
+        
+        <h1 class="welcome-text">Welcome to Family Wrapped</h1>
+        <p class="byline">Brought to you exclusively by Kochi ❤️</p>
+        
+        <div class="password-container">
+            <div class="password-hint">Password hint: Kochi's Birthday</div>
+            <input type="password" 
+                   class="password-input" 
+                   id="passwordInput" 
+                   placeholder="Enter password..."
+                   autocomplete="off">
+            <div class="emoji-feedback" id="emojiFeedback"></div>
+            <div class="success-message" id="successMessage"></div>
+        </div>
+    </div>
+    
+    <!-- CHRISTMAS LOADER -->
+    <div class="christmas-loader" id="christmasLoader">
+        <div class="loader-circle"></div>
+        <div class="loading-text">Wrapping up your year...</div>
+    </div>
+    
+    <!-- MAIN CONTENT (Will slide in) -->
+    <div class="main-content" id="mainContent">
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <h1>The Kochi Family</h1>
+            <p>Your 2024 Wrapped is here! 🎁</p>
+        </div>
+        
+        <!-- STATS SECTION -->
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2>📊 Your 2024 in Numbers</h2>
+            
+            <div class="stat-card">
+                <div class="stat-number" id="pizzaCount">0</div>
+                Pizzas Devoured Together
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-number" id="movieCount">0</div>
+                Movie Nights (with debates)
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-number" id="jokeCount">0</div>
+                Dad Jokes That Made Us Groan
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-number">42</div>
+                Times Someone Said "I'm Not Yelling!"
+            </div>
+            
+            <!-- Add more sections as needed -->
+        </div>
+        
+        <!-- SPOTIFY PLAYLIST -->
+        <div style="margin: 40px auto; max-width: 800px;">
+            <h2>🎵 Our 2024 Soundtrack</h2>
+            <iframe style="border-radius:12px; margin-top: 20px;" 
+                    src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator" 
+                    width="100%" 
+                    height="380" 
+                    frameBorder="0" 
+                    allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy"></iframe>
+        </div>
+        
+        <!-- FOOTER -->
+        <div style="text-align: center; margin: 50px 0 30px; color: #666; font-size: 0.9rem;">
+            Made with ❤️ by Kochi | Merry Christmas 2024! 🎄
+        </div>
+    </div>
+
+    <script>
+        // ========== CONFIGURATION ==========
+        // SET YOUR BIRTHDAY PASSWORD HERE (Format: DDMMYYYY)
+        const CORRECT_PASSWORD = "14062002"; // Change this! Use your actual birthday
+        
+        // ========== ELEMENTS ==========
+        const loginScreen = document.getElementById('loginScreen');
+        const passwordInput = document.getElementById('passwordInput');
+        const emojiFeedback = document.getElementById('emojiFeedback');
+        const successMessage = document.getElementById('successMessage');
+        const christmasLoader = document.getElementById('christmasLoader');
+        const mainContent = document.getElementById('mainContent');
+        
+        // ========== PASSWORD VALIDATION ==========
+        passwordInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                validatePassword();
+            }
+        });
+        
+        function validatePassword() {
+            const enteredPassword = passwordInput.value.trim();
+            
+            // Clear previous feedback
+            passwordInput.classList.remove('wrong', 'correct');
+            emojiFeedback.textContent = '';
+            successMessage.textContent = '';
+            successMessage.style.opacity = '0';
+            
+            if (enteredPassword === CORRECT_PASSWORD) {
+                // Correct password flow
+                passwordInput.classList.add('correct');
+                emojiFeedback.textContent = '😊';
+                emojiFeedback.classList.add('correct');
+                
+                setTimeout(() => {
+                    successMessage.textContent = "Hope you don't forget next year";
+                    successMessage.style.opacity = '1';
+                }, 500);
+                
+                // Proceed to main content
+                setTimeout(() => {
+                    startLoaderSequence();
+                }, 1500);
+                
+            } else {
+                // Wrong password flow
+                passwordInput.classList.add('wrong');
+                emojiFeedback.textContent = '😢';
+                emojiFeedback.classList.add('wrong');
+                passwordInput.value = '';
+                
+                // Remove animation classes after animation completes
+                setTimeout(() => {
+                    emojiFeedback.classList.remove('wrong');
+                }, 1000);
+            }
+        }
+        
+        // ========== LOADER & TRANSITION ==========
+        function startLoaderSequence() {
+            // Hide login screen
+            loginScreen.classList.add('hidden');
+            
+            // Show Christmas loader
+            setTimeout(() => {
+                christmasLoader.classList.add('active');
+            }, 300);
+            
+            // Simulate loading time (2 seconds)
+            setTimeout(() => {
+                // Hide loader and slide in main content
+                christmasLoader.classList.remove('active');
+                mainContent.classList.add('slide-in');
+                
+                // Start animations on main page
+                startMainPageAnimations();
+            }, 2000);
+        }
+        
+        // ========== MAIN PAGE ANIMATIONS ==========
+        function startMainPageAnimations() {
+            // Animated counters
+            function animateCounter(elementId, finalValue, duration = 2000) {
+                const element = document.getElementById(elementId);
+                let start = 0;
+                const increment = finalValue / (duration / 16);
+                
+                function updateCounter() {
+                    start += increment;
+                    if (start < finalValue) {
+                        element.textContent = Math.floor(start);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        element.textContent = finalValue;
+                    }
+                }
+                updateCounter();
+            }
+            
+            // Start counters with delay
+            setTimeout(() => animateCounter('pizzaCount', 47), 300);
+            setTimeout(() => animateCounter('movieCount', 28), 600);
+            setTimeout(() => animateCounter('jokeCount', 156), 900);
+        }
+        
+        // ========== EASTER EGG: HINT SYSTEM ==========
+        // After 3 wrong attempts, show a better hint
+        let wrongAttempts = 0;
+        
+        const originalValidatePassword = validatePassword;
+        validatePassword = function() {
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword !== CORRECT_PASSWORD && enteredPassword !== '') {
+                wrongAttempts++;
+                
+                if (wrongAttempts === 3) {
+                    // Show format hint
+                    const hintElement = document.querySelector('.password-hint');
+                    hintElement.innerHTML = 'Password hint: Kochi\'s Birthday<br><small style="color: #666;">(Format: DDMMYYYY, no spaces)</small>';
+                }
+            }
+            
+            originalValidatePassword();
+        };
+        
+        // ========== AUTO-FOCUS ON PASSWORD INPUT ==========
+        setTimeout(() => {
+            passwordInput.focus();
+        }, 2000);
+        
+        // ========== DEBUG MODE (Remove for production) ==========
+        // Uncomment this to bypass login for testing:
+        // setTimeout(() => {
+        //     passwordInput.value = CORRECT_PASSWORD;
+        //     validatePassword();
+        // }, 1000);
+    </script>
+</body>
+</html>
